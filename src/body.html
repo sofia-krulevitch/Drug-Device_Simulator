@@ -1,0 +1,160 @@
+<body>
+<div id="phaserail"><div class="wrap" id="railwrap"></div></div>
+<button id="logtab" class="logtab" onclick="toggleLog()" aria-expanded="false" aria-controls="declog">My decisions</button>
+<aside id="declog" class="declog" aria-hidden="true" aria-label="My decisions">
+  <div class="declog-head"><b>My decisions</b><button class="declog-x" onclick="toggleLog(false)" aria-label="Close">×</button></div>
+  <div id="declog-body" class="declog-body"></div>
+</aside>
+<div id="clock" class="hidden"></div>
+<div class="wrap"><div id="stamptrail"></div></div>
+<div class="wrap">
+
+  <section class="phase" id="phase0">
+    <h1>Drug-Device Combination Product <em style="font-style:italic; color:var(--cyan);">Regulatory Simulator</em></h1>
+    <p class="lede">As the CMC leader for a home-use COVID-19 antibody therapy, you choose how it is delivered (vial, prefilled syringe, autoinjector or needle-free injector), steer it through FDA's BLA and combination-product requirements, and run it through the real waves of the pandemic, with every number calibrated to real FDA and company data.</p>
+    <svg class="ecg" viewBox="0 0 420 44" aria-hidden="true"><path pathLength="1" d="M0 26 H118 L132 26 L140 10 L151 40 L160 5 L170 32 L178 26 H262 L274 26 L282 15 L290 33 L298 26 H420"/></svg>
+    <div class="paper" style="margin-top:26px;">
+      <p style="margin-bottom:12px;"><b>It's March 2020.</b> Your company has just announced a <b>revolutionary COVID-19 therapy</b>, an injectable designed for patients to take at <b>home</b> in the first days after diagnosis. Every hospital bed it keeps empty matters, and treating patients at home also limits human contact, which reduces the spread of infection to health-care workers and other patients. The therapy works. What it still needs is a way into the patient's body that ordinary people can use safely, without a nurse.</p>
+      <p style="margin-bottom:12px;">You've been named <b>Chemistry, Manufacturing, and Controls (CMC) Leader</b>. You are accountable for the drug product, the device it is combined with, and the manufacturing and quality controls that let both be made at scale. The delivery presentation is your decision, and it is a tradeoff between cost and time on one side and usability and patient experience on the other. The simplest options are cheaper and faster to develop and clear with FDA, but they ask more of the patient. The most patient-friendly options cost more and take longer to develop and clear.</p>
+      <p>You will choose between a vial with a syringe in the kit, a vial only (the patient sources their own syringe), a prefilled syringe, an autoinjector and a needle-free injector, then the regulatory pathway (a BLA and the combination-product question), device features and manufacturing; run a risk analysis; sit through a usability test; answer stakeholders; and then run operations through the real waves of the pandemic, from summer 2020 to the FDA's transition deadline on November 7, 2023. Every number in the model is tagged as anchored to a published source, derived, or an assumption — see <a href="#" onclick="showData(); return false;">Data &amp; sources</a>.</p>
+    </div>
+    <div class="section-title" style="margin-top:34px;"><span class="num">i</span>How it works</div>
+    <div class="paper chartbox" id="journey"></div>
+    <div class="scorecard-grid">
+      <div class="scoreitem"><div class="siname">Phase I · Design</div><div class="sidesc">Eight decisions, including the device features and an ISO 14971 risk-control game with limited points.</div></div>
+      <div class="scoreitem"><div class="siname">Phase II · Build &amp; Test</div><div class="sidesc">A simulated summative usability test, stakeholder messages, a launch clock, and the FDA review.</div></div>
+      <div class="scoreitem"><div class="siname">Phase III · Operations</div><div class="sidesc">Eight calendar moments from Aug 2020 to Nov 2023, with demand from US hospitalization data, recalls, shortages and real FDA actions.</div></div>
+      <div class="scoreitem"><div class="siname">Phase IV · Debrief</div><div class="sidesc">Six-dimension scorecard, radar chart, benchmarks against Ford/GE, GM/Ventec and Airon, and a certificate.</div></div>
+    </div>
+    <div class="paper" style="margin-top:8px;">
+      <label style="font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:#5E7886;">Enter your name for the Certificate of Completion</label><br>
+      <input type="text" id="playername" class="nameinput" placeholder="CMC Leader name" style="margin-top:10px;">
+    </div>
+    <div class="btnrow"><button class="btn primary" onclick="goPhase(1)">Begin simulation →</button></div>
+  </section>
+
+  <section class="phase hidden" id="phase1">
+    <div class="eyebrow">Phase I · Design &amp; Regulatory Strategy · March 2020</div>
+    <h1>Lock in the decisions that define everything downstream</h1>
+    <p class="lede">The clock and budget bar above update as you choose. Impacts on safety and demand are revealed later, so you can't iterate against the final score.</p>
+
+    <div class="section-title"><span class="num">1</span>Delivery presentation: how patients get the dose at home</div>
+    <p class="section-sub">Compare each presentation on ease for patients, technical and regulatory effort, and expected patient uptake. The easiest ones take longest to build.</p>
+    <div class="card-grid" id="modality-grid"></div>
+
+    <div class="section-title"><span class="num">2</span>Regulatory pathway</div>
+    <p class="section-sub">Your therapy is a biologic, so permanent approval is a Biologics License Application (BLA). Check whether your presentation makes it a combination product: that decides how much device evidence goes into the BLA. Review goals and the fee are from FDA's PDUFA program (FY2026).</p>
+    <div id="combo-box" style="margin-bottom:12px;"></div>
+    <div class="paper chartbox" id="pathway-chart"></div>
+    <div class="card-grid" id="pathway-grid"></div>
+
+    <div class="section-title"><span class="num">3</span>Drug–device compatibility and stability</div>
+    <p class="section-sub">Your device and drug are reviewed together as a combination product. Materials can interact with the drug, so you decide how much to test before you commit. Then you decide how much stability testing to run on the drug <b>as it is stored in its container or device</b>, which sets the shelf life.</p>
+    <div class="paper chartbox" id="drug-diagram"></div>
+    <div class="card-grid" id="drug-grid"></div>
+    <h4 style="margin:18px 0 6px;">Stability program: the drug stored in its container</h4>
+    <div class="card-grid" id="stab-grid"></div>
+
+    <div class="section-title"><span class="num">4</span>Manufacturing scale-up</div>
+    <p class="section-sub">Capacity figures are scaled from real 2020 outputs: Airon ~90 units/month, GM/Ventec ~5,900/month, Ford/GE ~15,000/month.</p>
+    <div class="paper chartbox" id="mfg-chart"></div>
+    <div class="card-grid" id="mfg-grid"></div>
+
+    <div class="section-title"><span class="num">5</span>Device features</div>
+    <p class="section-sub">Build the device. Every option trades unit cost, schedule, use-error potential, software and chip exposure, and whether the device can be retargeted to a different drug.</p>
+    <div class="paper" id="comp-lock" style="margin-bottom:12px;">Reusing a cleared device as-is locks the hardware. In a modified device, feature changes take half the cost and time.</div>
+    <div class="comp-layout">
+      <div class="paper"><div class="device-art" id="comp-art"></div><div id="comp-spec"></div></div>
+      <div id="comp-rows"></div>
+    </div>
+
+    <div class="section-title"><span class="num">6</span>Risk analysis (ISO 14971)</div>
+    <p class="section-sub">Six hazards for your device. You have 10 points. Design-out controls cost 3 points, protective measures 2, information-only 1, accepting the risk 0.</p>
+    <div class="paper chartbox" id="risk-pyramid"></div>
+    <div id="risk-box"></div>
+
+    <div class="paper" style="margin-top:24px;">
+      <div class="slider-head" style="margin-bottom:2px;"><span class="sname" style="font-size:14px;">Capex estimate vs. board envelope</span><span class="sval mono" id="budget-total" style="font-size:16px;"></span></div>
+      <div style="height:8px; background:#DCE9EE; border-radius:4px; overflow:hidden; margin-top:8px;"><div id="budget-bar" style="height:100%; width:0%; background:var(--accent); transition:width .3s;"></div></div>
+      <div id="budget-lines" style="margin-top:10px;"></div>
+    </div>
+    <div class="checklist"><h4>Pre-flight checklist</h4><div id="checklist-items"></div></div>
+    <div class="btnrow"><button class="btn primary" id="commit1-btn" onclick="commitPhase1()" disabled>Commit Phase I →</button></div>
+  </section>
+
+  <section class="phase hidden" id="phase2">
+    <div class="eyebrow">Phase II · Build, test &amp; submit</div>
+    <h1>Your plan meets the calendar</h1>
+    <p class="lede">The red-shaded area is demand that passes before you launch. Everything you do here moves your launch date.</p>
+    <div class="section-title"><span class="num">·</span>Timeline to launch</div>
+    <div class="paper chartbox"><div id="p2-chart"></div><p class="section-sub" id="p2-chart-note" style="margin:8px 0 0;"></p></div>
+    <div style="display:grid; grid-template-columns:minmax(200px,300px) 1fr; gap:16px; align-items:start;" class="comp-layout">
+      <div class="device-art" id="p2-device"></div>
+      <div class="stat-strip" id="p2-stats" style="margin-top:0;"></div>
+    </div>
+    <div class="section-title"><span class="num">✉</span>Inbox</div>
+    <div id="p2-inbox"></div>
+    <div class="section-title"><span class="num">⚕</span>Summative usability test</div>
+    <div id="p2-test"></div>
+    <div class="section-title"><span class="num">·</span>Optional pivots</div>
+    <p class="section-sub">Each lowers a specific risk and costs money, time, or both.</p>
+    <div id="p2-pivots"></div>
+    <div class="section-title"><span class="num">·</span>Stakeholder dashboard</div>
+    <div class="gauge-grid" id="p2-gauges"></div>
+    <div class="paper" style="margin-top:10px;">
+      <div class="slider-head" style="margin-bottom:2px;"><span class="sname" style="font-size:14px;">Capex committed vs. envelope</span><span class="sval mono" id="p2-budget-total" style="font-size:16px;"></span></div>
+      <div style="height:8px; background:#DCE9EE; border-radius:4px; overflow:hidden; margin-top:8px;"><div id="p2-budget-bar" style="height:100%; background:var(--accent); transition:width .3s;"></div></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" onclick="goPhase(1)">← Revisit Phase I</button>
+      <button class="btn primary" id="commit2-btn" onclick="commitPhase2()" disabled>Submit to FDA and launch →</button>
+      <span class="section-sub" id="p2-ready" style="margin:0;"></span>
+    </div>
+  </section>
+
+  <section class="phase hidden" id="phase3">
+    <div class="eyebrow">Phase III · Operations</div>
+    <h1 id="p3-headline">Your device is in the field</h1>
+    <p class="lede" id="p3-lede"></p>
+    <div id="p3-body"></div>
+  </section>
+
+  <section class="phase hidden" id="phase4">
+    <div class="eyebrow">Phase IV · Debrief</div>
+    <h1>Final verdict</h1>
+    <div class="gpa-hero"><div class="gpaval mono" id="gpa-val">—</div><div class="gpalabel">Composite GPA · Six-dimension scorecard</div></div>
+    <div class="radar-wrap"><div id="final-radar"></div><div><div class="section-title" style="margin-top:0;"><span class="num">·</span>What drove your result</div><div id="final-lessons"></div></div></div>
+    <div class="section-title"><span class="num">·</span>Scorecard</div>
+    <div class="scorecard-grid" id="final-scorecard"></div>
+    <div class="section-title"><span class="num">·</span>Your timeline against the pandemic</div>
+    <div class="paper chartbox"><div id="final-timeline"></div></div>
+    <div class="paper chartbox"><h4 class="charth">Demand vs. units served</h4><div id="final-demand"></div></div>
+    <div class="section-title"><span class="num">·</span>Benchmark against real companies</div>
+    <div class="paper" id="final-bench"></div>
+    <div class="section-title"><span class="num">·</span>Your decisions — recap</div>
+    <div class="paper" id="recap-box"></div>
+    <div class="section-title"><span class="num">·</span>What a real company did</div>
+    <div class="paper" id="realworld-box"></div>
+    <div class="section-title"><span class="num">·</span>Certificate of completion</div>
+    <div id="certificate-view">
+      <div class="cert-eyebrow">Drug-Device Combination Product Regulatory Simulator · Certificate of Completion</div>
+      <h2>Drug-Device Combination Product Regulatory Simulator</h2>
+      <div class="cert-name" id="cert-name">—</div>
+      <div class="cert-detail" id="cert-detail">—</div>
+    </div>
+    <div class="btnrow" style="justify-content:center;">
+      <button class="btn" onclick="downloadCertificate()">↓ Download certificate (PNG)</button>
+      <button class="btn ghost" onclick="exportResults()">Export results (.txt)</button>
+      <button class="btn ghost" onclick="resetSim()">↻ Run again with different choices</button>
+    </div>
+    <footer class="citations"><p><b>DRUG-DEVICE COMBINATION PRODUCT REGULATORY SIMULATOR</b> · v2.0 · calibrated model. See <a href="#" onclick="showData(); return false;">Data &amp; sources</a> for every parameter, whether it is anchored, derived or assumed, and the sources.</p></footer>
+  </section>
+
+  <section class="phase hidden" id="phaseD">
+    <div class="eyebrow">Calibration</div>
+    <h1>Data &amp; assumptions</h1>
+    <p class="lede">Every number the model uses, and where it comes from.</p>
+    <div id="data-body"></div>
+    <div class="btnrow"><button class="btn primary" onclick="closeData()">← Back to the simulation</button></div>
+  </section>
+</div>
